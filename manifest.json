@@ -1,0 +1,18 @@
+{
+  "name": "恋爱行动教练",
+  "short_name": "恋爱教练",
+  "description": "男性社交实战Web App — 不教跪舔，不教操控。真实世界的吸引、聊天、约会、关系推进。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f0ea",
+  "theme_color": "#16745c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
