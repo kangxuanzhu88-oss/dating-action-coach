@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>恋爱行动教练 | 男生版</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Open-source dating coach</p>
+        <h1>恋爱行动教练</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="exportBtn" title="导出本地记录" aria-label="导出本地记录">⇩</button>
+        <button class="icon-button" id="resetBtn" title="清空本地记录" aria-label="清空本地记录">↺</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <nav class="rail" aria-label="功能导航">
+        <button class="nav-item active" data-view="coach">教练</button>
+        <button class="nav-item" data-view="chat">复盘</button>
+        <button class="nav-item" data-view="library">宝典</button>
+        <button class="nav-item" data-view="plan">90天</button>
+        <button class="nav-item" data-view="crm">看板</button>
+      </nav>
+
+      <section class="workspace">
+        <section class="view active" id="coach">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">从路上加微信到稳定约会</p>
+              <h2>先判断阶段，再决定下一步</h2>
+            </div>
+            <span class="pill" id="stageBadge">初识</span>
+          </div>
+
+          <div class="grid two">
+            <form class="panel" id="profileForm">
+              <h3>女生资料</h3>
+              <label>
+                昵称
+                <input name="name" placeholder="例如：小林" />
+              </label>
+              <label>
+                认识场景
+                <select name="scene">
+                  <option>路上搭讪后加微信</option>
+                  <option>朋友介绍</option>
+                  <option>同事/同学</option>
+                  <option>活动/社群认识</option>
+                  <option>线上平台匹配</option>
+                </select>
+              </label>
+              <label>
+                当前阶段
+                <select name="stage" id="stageSelect">
+                  <option value="初识">初识</option>
+                  <option value="破冰">破冰</option>
+                  <option value="互相了解">互相了解</option>
+                  <option value="升温">升温</option>
+                  <option value="邀约">邀约</option>
+                  <option value="约会后">约会后</option>
+                </select>
+              </label>
+              <label>
+                她的关键词
+                <input name="keywords" placeholder="咖啡、摄影、瑜伽、考研、猫" />
+              </label>
+              <label>
+                最近一次互动
+                <textarea name="lastTouch" rows="4" placeholder="她回复了什么？你说了什么？"></textarea>
+              </label>
+              <button type="submit" class="primary">生成下一步</button>
+            </form>
+
+            <article class="panel accent" id="coachOutput">
+              <h3>行动建议</h3>
+              <p>填写资料后，我会给你一个具体、尊重边界的下一步方案。</p>
+            </article>
+          </div>
+
+          <div class="grid three">
+            <article class="metric">
+              <span>核心原则</span>
+              <strong>吸引不是说服</strong>
+              <p>展示稳定生活、好奇心和尊重感，比硬聊、炫耀、连续追问更有效。</p>
+            </article>
+            <article class="metric">
+              <span>节奏判断</span>
+              <strong>匹配投入</strong>
+              <p>她短回就轻一点，她展开就多接一点。不要用高频消息弥补低回应。</p>
+            </article>
+            <article class="metric">
+              <span>红线</span>
+              <strong>拒绝即停止</strong>
+              <p>明确拒绝、长期冷淡、回避邀约时，体面退出比继续推进更高级。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="chat">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">chat review</p>
+              <h2>聊天复盘与回复生成</h2>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div class="panel">
+              <h3>粘贴聊天记录</h3>
+              <textarea id="chatLog" rows="12" placeholder="你：刚才见到你感觉挺特别的&#10;她：哈哈谢谢&#10;你：你平时喜欢喝咖啡吗"></textarea>
+              <div class="toolbar">
+                <select id="replyTone">
+                  <option value="自然">自然</option>
+                  <option value="轻松幽默">轻松幽默</option>
+                  <option value="稳重真诚">稳重真诚</option>
+                  <option value="邀约推进">邀约推进</option>
+                </select>
+                <button class="primary" id="analyzeBtn">复盘</button>
+              </div>
+            </div>
+            <article class="panel" id="chatOutput">
+              <h3>复盘结果</h3>
+              <p>这里会显示风险点、机会点和可复制的下一句。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="library">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">playbook</p>
+              <h2>恋爱经验宝典</h2>
+            </div>
+            <input class="search" id="librarySearch" placeholder="搜索：破冰、邀约、冷淡、朋友圈" />
+          </div>
+          <div class="cards" id="libraryCards"></div>
+        </section>
+
+        <section class="view" id="plan">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">90-day sprint</p>
+              <h2>1-3 个月行动计划</h2>
+            </div>
+          </div>
+          <div class="timeline" id="planList"></div>
+        </section>
+
+        <section class="view" id="crm">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">local tracker</p>
+              <h2>认识对象跟进看板</h2>
+            </div>
+          </div>
+          <form class="panel contact-form" id="contactForm">
+            <input name="name" placeholder="昵称" required />
+            <select name="stage">
+              <option>初识</option>
+              <option>破冰</option>
+              <option>互相了解</option>
+              <option>升温</option>
+              <option>邀约</option>
+              <option>暂停</option>
+            </select>
+            <input name="note" placeholder="备注：兴趣、禁忌、下次话题" />
+            <button class="primary" type="submit">添加</button>
+          </form>
+          <div class="board" id="contactBoard"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <p>本工具提供沟通训练和复盘框架，不承诺结果，也不鼓励骚扰、操控、PUA 或无视拒绝。</p>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

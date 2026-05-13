@@ -1,0 +1,18 @@
+{
+  "name": "dating-action-coach",
+  "version": "0.1.0",
+  "private": false,
+  "description": "A respectful dating action coach web app for conversation review, relationship-stage guidance, and 90-day social practice.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "dating",
+    "relationship",
+    "communication",
+    "web-app",
+    "open-source"
+  ],
+  "license": "MIT"
+}
